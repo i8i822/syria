@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>تقديم إلى وزارة الدفاع السورية</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome للأيقونات -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <!-- خط عربي عصري: Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+    /* نمط عسكري حديث */
+    .military-gradient {
+      background: linear-gradient(135deg, #0b2b40 0%, #0f3b2c 30%, #1a4a2e 60%, #0b2b40 100%);
+      position: relative;
+    }
+    .military-gradient::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, transparent, transparent 3px, rgba(255,255,255,0.02) 3px, rgba(255,255,255,0.02) 6px);
+      pointer-events: none;
+    }
+    .card-shadow {
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    /* علم سوريا الجديد (أخضر، أبيض، أسود مع 3 نجمات حمراء) */
+    .syria-flag {
+      background: linear-gradient(to bottom, #007a33 0%, #007a33 33.33%, #ffffff 33.33%, #ffffff 66.66%, #000000 66.66%, #000000 100%);
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .syria-flag::after {
+      content: "★★★";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #ce1126;
+      font-size: 1.6rem;
+      letter-spacing: 6px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      white-space: nowrap;
+    }
+    .input-field {
+      transition: all 0.25s ease;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(6px);
+      border: 2px solid #d1d9e0;
+      border-radius: 14px;
+    }
+    .input-field:focus {
+      border-color: #1e4d2b;
+      box-shadow: 0 0 0 4px rgba(30,77,43,0.2);
+      outline: none;
+      background: #ffffff;
+    }
+    .dark .input-field {
+      background: rgba(15,23,42,0.85);
+      border-color: #3b4f66;
+      color: #f1f5f9;
+    }
+    .dark .input-field:focus {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74,222,128,0.3);
+    }
+    .submit-btn {
+      background: linear-gradient(145deg, #1a4a2e, #2d5a27);
+      transition: all 0.35s ease;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+    .submit-btn:hover {
+      background: linear-gradient(145deg, #2d5a27, #1a3f22);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 35px rgba(0,0,0,0.4);
+      border-color: rgba(255,215,0,0.6);
+    }
+    .rank-badge {
+      background: #d4af37;
+      color: #0b2b40;
+      font-weight: 800;
+      padding: 0.3rem 1.3rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    /* المودال */
+    .modal-overlay {
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+    }
+    .modal-content {
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1), opacity 0.3s;
+      transform: scale(0.88);
+      opacity: 0;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .modal-content.active {
+      transform: scale(1);
+      opacity: 1;
+    }
+    .progress-bar-container {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 30px;
+      overflow: hidden;
+      margin: 1.5rem 0 0.8rem;
+    }
+    .dark .progress-bar-container {
+      background: #334155;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1e4d2b, #4ade80, #fbbf24);
+      border-radius: 30px;
+      transition: width 0.06s linear;
+      box-shadow: 0 0 10px rgba(74,222,128,0.5);
+    }
+    .dark body {
+      background: linear-gradient(135deg, #0b1120 0%, #1a2332 100%);
+    }
+    .dark .bg-white\/90 {
+      background-color: rgba(15,23,42,0.94) !important;
+    }
+    .dark .text-gray-800 {
+      color: #e2e8f0 !important;
+    }
+    .dark .text-gray-700 {
+      color: #cbd5e1 !important;
+    }
+    /* تنسيق للجوال */
+    @media (max-width: 640px) {
+      .syria-flag::after {
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+      }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-3 md:p-6 transition-colors duration-300">
+
+  <div class="max-w-5xl w-full mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg rounded-3xl card-shadow overflow-hidden transition-colors">
+    
+    <!-- هيدر عسكري مع العلم السوري الجديد -->
+    <div class="military-gradient text-white p-6 md:p-8 relative overflow-hidden">
+      <!-- زخرفة عسكرية -->
+      <div class="absolute top-0 left-0 w-full h-full opacity-5">
+        <i class="fas fa-fist-raised text-9xl absolute -top-8 -left-8 rotate-12"></i>
+        <i class="fas fa-shield-haltered text-9xl absolute bottom-0 right-0 -rotate-12"></i>
+      </div>
+      <div class="relative flex flex-col md:flex-row justify-between items-start md:items-center gap-5">
+        <div class="flex items-center gap-4">
+          <!-- العلم السوري الجديد بدلاً من الهلال والنجمة -->
+          <div class="w-16 h-16 syria-flag rounded-lg shadow-lg border-2 border-yellow-400/50 flex-shrink-0"></div>
+          <div>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">وزارة الدفاع السورية</h1>
+            <div class="flex items-center gap-2 mt-2 flex-wrap">
+              <span class="rank-badge"><i class="fas fa-crown mr-1"></i> القيادة العامة</span>
+              <span class="text-yellow-200/80 text-sm hidden sm:inline">|</span>
+              <span class="text-gray-200 text-sm">نموذج الانتساب والتجنيد</span>
+            </div>
+          </div>
+        </div>
+        <div class="text-right md:text-left bg-black/20 backdrop-blur-md rounded-xl px-5 py-3 border border-white/10">
+          <div class="text-xl font-bold text-yellow-300 flex items-center gap-2">
+            <i class="fas fa-flag"></i> الجيش العربي السوري
+          </div>
+          <div class="text-xs text-gray-300 mt-1">شرف، تضحية، وفاء</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- محتوى النموذج -->
+    <div class="p-6 md:p-8">
+      <div class="flex items-center gap-3 mb-8 text-gray-700 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 pb-4">
+        <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center text-green-700 dark:text-green-400">
+          <i class="fas fa-user-shield text-xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold">معلومات المنتسب الشخصية</h2>
+      </div>
+
+      <form id="militaryApplicationForm" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- الاسم الكامل -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-user-tie mr-2 text-blue-700 dark:text-blue-400"></i>الاسم الكامل
+            </label>
+            <input type="text" required placeholder="أدخل الاسم الثلاثي" class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- النسبة -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-signature mr-2 text-blue-700 dark:text-blue-400"></i>النسبة (اللقب)
+            </label>
+            <input type="text" required placeholder="مثال: الحلبي، الحموي..." class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- اسم الأب -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-male mr-2 text-blue-700 dark:text-blue-400"></i>اسم الأب
+            </label>
+            <input type="text" required placeholder="اسم الأب كاملاً" class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- اسم الأم -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-female mr-2 text-pink-600 dark:text-pink-400"></i>اسم الأم
+            </label>
+            <input type="text" required placeholder="اسم الأم كاملاً" class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- الطول -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-ruler mr-2 text-green-700 dark:text-green-400"></i>الطول (سم)
+            </label>
+            <input type="number" required placeholder="مثال: 175" min="150" max="220" class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- الوزن -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-weight-hanging mr-2 text-green-700 dark:text-green-400"></i>الوزن (كغ)
+            </label>
+            <input type="number" required placeholder="مثال: 75" min="45" max="150" class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- تاريخ الميلاد -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-calendar-alt mr-2 text-purple-700 dark:text-purple-400"></i>تاريخ الميلاد
+            </label>
+            <input type="date" required class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+          <!-- فصيلة الدم -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-tint mr-2 text-red-600"></i>فصيلة الدم
+            </label>
+            <select required class="input-field w-full px-4 py-3 text-gray-800 dark:text-white appearance-none">
+              <option value="" disabled selected>اختر الفصيلة</option>
+              <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+          <!-- المحافظة السورية -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-map-pin mr-2 text-red-700 dark:text-red-400"></i>المحافظة
+            </label>
+            <select required class="input-field w-full px-4 py-3 text-gray-800 dark:text-white appearance-none">
+              <option value="" disabled selected>اختر المحافظة</option>
+              <option>دمشق</option><option>حلب</option><option>حمص</option>
+              <option>حماة</option><option>اللاذقية</option><option>طرطوس</option>
+              <option>الرقة</option><option>دير الزور</option><option>الحسكة</option>
+              <option>إدلب</option><option>درعا</option><option>السويداء</option>
+              <option>القنيطرة</option><option>ريف دمشق</option>
+            </select>
+          </div>
+          <!-- المؤهل العلمي -->
+          <div>
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-graduation-cap mr-2 text-indigo-600"></i>المؤهل العلمي
+            </label>
+            <select required class="input-field w-full px-4 py-3 text-gray-800 dark:text-white appearance-none">
+              <option value="" disabled selected>اختر المؤهل</option>
+              <option>ابتدائي</option>
+              <option>إعدادي</option>
+              <option>ثانوي</option>
+              <option>معهد تقاني</option>
+              <option>بكالوريوس</option>
+              <option>دراسات عليا</option>
+            </select>
+          </div>
+          <!-- رقم الهاتف -->
+          <div class="md:col-span-2">
+            <label class="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-200">
+              <i class="fas fa-mobile-alt mr-2 text-teal-600"></i>رقم الهاتف
+            </label>
+            <input type="tel" required placeholder="09XXXXXXXX" class="input-field w-full px-4 py-3 text-gray-800 dark:text-white" />
+          </div>
+        </div>
+
+        <!-- زر التقديم -->
+        <div class="pt-6 flex flex-col items-center">
+          <button type="submit" id="submitApplicationBtn" class="submit-btn text-white text-xl font-bold py-4 px-14 rounded-2xl flex items-center gap-3 shadow-2xl transition-all w-full md:w-auto justify-center">
+            <i class="fas fa-shield-alt"></i> تقديم طلب الانتساب
+          </button>
+          <p class="text-xs text-gray-500 dark:text-gray-400 mt-4 flex items-center gap-1">
+            <i class="fas fa-lock text-green-600"></i> بيانات مشفرة بسرية تامة وفق بروتوكولات وزارة الدفاع
+          </p>
+        </div>
+      </form>
+    </div>
+
+    <!-- تذييل -->
+    <div class="bg-gray-100 dark:bg-slate-800 px-6 py-5 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-600 dark:text-gray-400 flex items-center justify-center gap-2">
+      <div class="w-6 h-4 syria-flag rounded-sm inline-block"></div>
+      © 2026 وزارة الدفاع السورية - إدارة التجنيد والقوى البشرية
+    </div>
+  </div>
+
+  <!-- مودال التأكيد مع عداد 1 إلى 100 خلال 5 ثواني -->
+  <div id="confirmationModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-overlay hidden">
+    <div id="modalContentInner" class="modal-content bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-md w-full p-6 md:p-8 text-center transition-all duration-300">
+      <div class="flex justify-center mb-3">
+        <div class="w-20 h-14 syria-flag rounded-lg shadow-lg border-2 border-yellow-500/60"></div>
+      </div>
+      <h3 class="text-2xl font-extrabold text-gray-800 dark:text-white mb-2">تأكيد طلب الانتساب</h3>
+      <p class="text-gray-600 dark:text-gray-300 mb-1">جاري تجهيز ملف التقديم للقوات المسلحة</p>
+      <p id="applicantSummary" class="text-sm font-semibold text-blue-800 dark:text-blue-300 mb-5 bg-blue-50 dark:bg-blue-900/20 rounded-lg py-2 px-3"></p>
+      
+      <!-- شريط التقدم -->
+      <div class="progress-bar-container">
+        <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <div class="flex justify-between text-xs text-gray-600 dark:text-gray-400 mb-2 font-semibold">
+        <span>0%</span>
+        <span id="progressPercent" class="text-green-700 dark:text-green-400">0%</span>
+        <span>100%</span>
+      </div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 flex items-center justify-center gap-1">
+        <i class="fas fa-spinner fa-pulse"></i> يرجى الانتظار حتى اكتمال المعالجة الآمنة
+      </p>
+      
+      <div class="flex gap-3 mt-7 justify-center">
+        <button id="cancelModalBtn" class="bg-gray-200 dark:bg-slate-600 hover:bg-gray-300 dark:hover:bg-slate-500 text-gray-800 dark:text-white px-6 py-2.5 rounded-xl font-semibold transition shadow-md">
+          إلغاء
+        </button>
+        <button id="confirmSubmitBtn" class="bg-green-700 hover:bg-green-800 text-white px-6 py-2.5 rounded-xl font-semibold transition flex items-center gap-2 shadow-lg">
+          <i class="fas fa-check"></i> تأكيد فوري
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const html = document.documentElement;
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        html.classList.add('dark');
+      } else {
+        html.classList.remove('dark');
+      }
+
+      const form = document.getElementById('militaryApplicationForm');
+      const modal = document.getElementById('confirmationModal');
+      const modalContent = document.getElementById('modalContentInner');
+      const applicantSummary = document.getElementById('applicantSummary');
+      const progressFill = document.getElementById('progressFill');
+      const progressPercent = document.getElementById('progressPercent');
+      const cancelModalBtn = document.getElementById('cancelModalBtn');
+      const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+
+      let progressInterval = null;
+      let currentProgress = 0;
+
+      function getFormSummary() {
+        const inputs = form.querySelectorAll('input, select');
+        const name = inputs[0]?.value || '(غير محدد)';
+        const father = inputs[2]?.value || '';
+        return `${name} بن ${father}`;
+      }
+
+      function openModal() {
+        const summary = getFormSummary();
+        applicantSummary.textContent = `المترشح: ${summary}`;
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+          modalContent.classList.add('active');
+        }, 20);
+        document.body.style.overflow = 'hidden';
+        
+        currentProgress = 0;
+        progressFill.style.width = '0%';
+        progressPercent.textContent = '0%';
+        
+        clearInterval(progressInterval);
+        progressInterval = setInterval(() => {
+          currentProgress += 1;
+          if (currentProgress > 100) currentProgress = 100;
+          progressFill.style.width = currentProgress + '%';
+          progressPercent.textContent = currentProgress + '%';
+          
+          if (currentProgress >= 100) {
+            clearInterval(progressInterval);
+            submitApplicationSuccess();
+          }
+        }, 50);
+      }
+
+      function closeModal() {
+        clearInterval(progressInterval);
+        modalContent.classList.remove('active');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }, 300);
+      }
+
+      function submitApplicationSuccess() {
+        clearInterval(progressInterval);
+        const summary = getFormSummary();
+        alert(`✅ شكراً لتقديمك. نتمنى انضمامك إلى صفوفنا.\n${summary}`);
+        closeModal();
+        form.reset();
+      }
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const requiredInputs = form.querySelectorAll('[required]');
+        let valid = true;
+        requiredInputs.forEach(input => {
+          if (!input.value.trim()) {
+            valid = false;
+            input.style.borderColor = '#dc2626';
+            setTimeout(() => { input.style.borderColor = ''; }, 2000);
+          }
+        });
+        if (!valid) {
+          alert('يرجى ملء جميع الحقول المطلوبة.');
+          return;
+        }
+        openModal();
+      });
+
+      confirmSubmitBtn.addEventListener('click', function() {
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        progressPercent.textContent = '100%';
+        submitApplicationSuccess();
+      });
+
+      cancelModalBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
